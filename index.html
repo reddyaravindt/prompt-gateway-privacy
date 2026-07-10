@@ -21,7 +21,7 @@
 </head>
 <body>
   <h1>Privacy Policy — Prompt Gateway</h1>
-  <p class="meta"><strong>Effective date:</strong> July 1, 2026 &nbsp;·&nbsp;
+  <p class="meta"><strong>Effective date:</strong> July 9, 2026 &nbsp;·&nbsp;
      <strong>Contact:</strong> <a href="mailto:reddyaravindt@gmail.com">reddyaravindt@gmail.com</a></p>
 
   <p>Prompt Gateway is a Chrome (Manifest V3) extension that turns a spoken or typed scenario into a
@@ -50,10 +50,17 @@
   <ul>
     <li><strong>No transcripts, no audio, no prompts, and no results are persisted by the extension.</strong>
         They live only in the memory of the open side panel and are gone when you close it.</li>
-    <li>The only values the extension stores are your <strong>authentication token</strong> and the
-        <strong>client-safe policy</strong>, and only in <code>chrome.storage.session</code> — an in-memory
-        area that Chrome clears when the browser closes and that web pages cannot read. A small
+    <li>By default the only values the extension stores are your <strong>authentication token</strong> and
+        the <strong>client-safe policy</strong>, and only in <code>chrome.storage.session</code> — an
+        in-memory area that Chrome clears when the browser closes and that web pages cannot read. A small
         non-sensitive UI preference (light/dark theme) may be stored locally.</li>
+    <li><strong>"Keep me signed in on this device" (optional).</strong> If — and only if — you tick this box
+        at sign-in, the extension keeps you signed in across browser restarts by saving a single
+        <strong>sign-in refresh token</strong> to local storage in <strong>encrypted</strong> form (it is
+        never stored as readable text, and the encryption key stays in your browser and never leaves your
+        device). No conversation content is ever saved. Leaving the box unticked keeps the default above
+        (you are signed out when the browser closes). Signing out deletes the saved token and its
+        encryption key.</li>
     <li>The <strong>only</strong> way any conversation is saved to disk is if <strong>you</strong> click
         <strong>Save chat</strong>, which downloads a Markdown (<code>.md</code>) file to your own device.
         The extension never uploads or retains that file.</li>
@@ -81,8 +88,8 @@
   <h2>Permissions and why they exist</h2>
   <ul>
     <li><strong>sidePanel</strong> — draws the single side-panel interface (the only surface).</li>
-    <li><strong>storage</strong> — holds the session-only auth token and policy, and the local theme
-        preference.</li>
+    <li><strong>storage</strong> — holds the session-only auth token and policy, the local theme
+        preference, and (only if you choose "Keep me signed in") an encrypted refresh token.</li>
     <li><strong>identity</strong> — completes the Google Identity Platform sign-in token exchange.</li>
     <li><strong>contextMenus</strong> — adds a right-click entry to open the panel.</li>
     <li><strong>Microphone</strong> — requested at runtime by Chrome when you first use push-to-talk; used
@@ -93,8 +100,9 @@
 
   <h2>Data retention and deletion</h2>
   <p>Because the extension stores no conversation content, there is nothing to delete on your device beyond
-     closing the browser (which clears the session store) or removing the extension. For data handled by
-     your organization's Prompt Gateway service, contact your organization's administrator.</p>
+     closing the browser (which clears the session store), <strong>signing out</strong> (which also deletes
+     the optional encrypted "Keep me signed in" token and its key), or removing the extension. For data
+     handled by your organization's Prompt Gateway service, contact your organization's administrator.</p>
 
   <h2>Children</h2>
   <p>Prompt Gateway is a workplace/productivity tool and is not directed to children under 13.</p>
