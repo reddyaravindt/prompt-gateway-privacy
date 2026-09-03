@@ -4,7 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>Privacy Policy — Prompt Gateway</title>
+  <title>Moved — Prompt Gateway Privacy Policy</title>
+  <link rel="canonical" href="https://promptgatewaysadmin.github.io/prompt-gateway-privacy/" />
+  <meta http-equiv="refresh" content="0; url=https://promptgatewaysadmin.github.io/prompt-gateway-privacy/" />
   <style>
     :root { color-scheme: light dark; }
     body {
@@ -13,104 +15,23 @@
     }
     @media (prefers-color-scheme: dark) { body { color: #e8e8ed; background: #111; } a { color: #6cb2ff; } }
     h1 { font-size: 1.8rem; margin-bottom: .2em; }
-    h2 { font-size: 1.2rem; margin-top: 1.8em; }
     .meta { color: #6e6e73; font-size: .95rem; }
-    code { background: rgba(127,127,127,.15); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
-    ul { padding-left: 1.3em; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — Prompt Gateway</h1>
-  <p class="meta"><strong>Effective date:</strong> July 9, 2026 &nbsp;·&nbsp;
-     <strong>Contact:</strong> <a href="mailto:reddyaravindt@gmail.com">reddyaravindt@gmail.com</a></p>
+  <h1>This page has moved</h1>
+  <p class="meta">Prompt Gateway privacy policy</p>
 
-  <p>Prompt Gateway is a Chrome (Manifest V3) extension that turns a spoken or typed scenario into a
-     well-engineered prompt. This policy explains exactly what the extension handles, what it does
-     <strong>not</strong> keep, and where data goes. It is written to match how the software actually
-     behaves.</p>
+  <p>The current Prompt Gateway privacy policy is published at:</p>
+  <p><a href="https://promptgatewaysadmin.github.io/prompt-gateway-privacy/">https://promptgatewaysadmin.github.io/prompt-gateway-privacy/</a></p>
+  <p>You should be redirected automatically. If not, follow the link above.</p>
 
-  <h2>What the extension does</h2>
-  <p>You speak or type a scenario into a side panel. The extension sends that input to your organization's
-     <strong>Prompt Gateway</strong> service over an encrypted (TLS) connection, which asks any clarifying
-     questions and returns an <strong>engineered prompt</strong>. The extension builds a prompt — it does
-     not answer your topic and has no model-execution step.</p>
+  <p>This address served an <strong>older, superseded</strong> copy of the policy. It is kept only so
+     existing links resolve; it is no longer maintained and must not be relied on. The document at the
+     address above is the only current version.</p>
 
-  <h2>What data is handled</h2>
-  <ul>
-    <li><strong>Voice audio</strong> — only while you hold the microphone button (push-to-talk). Audio is
-        captured in the browser and streamed to the Prompt Gateway to be transcribed. It is used solely to
-        produce your prompt.</li>
-    <li><strong>Prompt text</strong> — what you type, the transcript of what you say, your answers to
-        clarifying questions, and the resulting engineered prompt.</li>
-    <li><strong>Authentication data</strong> — a sign-in token from Google Identity Platform used to
-        authenticate you to the gateway, and a client-safe copy of your organization's usage policy.</li>
-  </ul>
+  <p>Questions: <a href="mailto:admin@promptgateways.com">admin@promptgateways.com</a></p>
 
-  <h2>What is NOT stored</h2>
-  <ul>
-    <li><strong>No transcripts, no audio, no prompts, and no results are persisted by the extension.</strong>
-        They live only in the memory of the open side panel and are gone when you close it.</li>
-    <li>By default the only values the extension stores are your <strong>authentication token</strong> and
-        the <strong>client-safe policy</strong>, and only in <code>chrome.storage.session</code> — an
-        in-memory area that Chrome clears when the browser closes and that web pages cannot read. A small
-        non-sensitive UI preference (light/dark theme) may be stored locally.</li>
-    <li><strong>"Keep me signed in on this device" (optional).</strong> If — and only if — you tick this box
-        at sign-in, the extension keeps you signed in across browser restarts by saving a single
-        <strong>sign-in refresh token</strong> to local storage in <strong>encrypted</strong> form (it is
-        never stored as readable text, and the encryption key stays in your browser and never leaves your
-        device). No conversation content is ever saved. Leaving the box unticked keeps the default above
-        (you are signed out when the browser closes). Signing out deletes the saved token and its
-        encryption key.</li>
-    <li>The <strong>only</strong> way any conversation is saved to disk is if <strong>you</strong> click
-        <strong>Save chat</strong>, which downloads a Markdown (<code>.md</code>) file to your own device.
-        The extension never uploads or retains that file.</li>
-  </ul>
-
-  <h2>Where data goes (no third parties)</h2>
-  <p>The extension communicates <strong>only</strong> with your organization's <strong>Prompt Gateway</strong>
-     endpoint (over TLS) and <strong>Google Identity Platform</strong> endpoints
-     (<code>identitytoolkit.googleapis.com</code>, <code>securetoken.googleapis.com</code>) for sign-in.
-     It makes <strong>no other network calls</strong>. There are <strong>no advertising, analytics, or
-     third-party tracking</strong> services, and <strong>your data is never sold</strong>. These
-     restrictions are enforced by the extension's <code>host_permissions</code> and Content Security Policy.
-     The extension does <strong>not</strong> read the web pages you visit — there is no page-reading
-     capability of any kind.</p>
-
-  <h2>Server-side processing (transparency note)</h2>
-  <p>Once your input reaches the Prompt Gateway, it is processed by backend services to build your prompt,
-     which includes sending prompt content to a language model that authors the final prompt. In the current
-     configuration, server-side redaction and encryption stages are <strong>turned off for cost reasons</strong>,
-     so prompt text reaches the prompt-authoring language model <strong>without automated redaction</strong>.
-     A safety check still runs. Please avoid entering sensitive personal information you would not want
-     processed by that service. The no-storage guarantees above are about <strong>this extension on your
-     device</strong> and are unaffected.</p>
-
-  <h2>Permissions and why they exist</h2>
-  <ul>
-    <li><strong>sidePanel</strong> — draws the single side-panel interface (the only surface).</li>
-    <li><strong>storage</strong> — holds the session-only auth token and policy, the local theme
-        preference, and (only if you choose "Keep me signed in") an encrypted refresh token.</li>
-    <li><strong>identity</strong> — completes the Google Identity Platform sign-in token exchange.</li>
-    <li><strong>contextMenus</strong> — adds a right-click entry to open the panel.</li>
-    <li><strong>Microphone</strong> — requested at runtime by Chrome when you first use push-to-talk; used
-        only to capture your voice for transcription. No microphone permission is declared in the manifest.</li>
-    <li><strong>Host permissions</strong> — limited to your gateway origin and the two Google Identity
-        endpoints above.</li>
-  </ul>
-
-  <h2>Data retention and deletion</h2>
-  <p>Because the extension stores no conversation content, there is nothing to delete on your device beyond
-     closing the browser (which clears the session store), <strong>signing out</strong> (which also deletes
-     the optional encrypted "Keep me signed in" token and its key), or removing the extension. For data
-     handled by your organization's Prompt Gateway service, contact your organization's administrator.</p>
-
-  <h2>Children</h2>
-  <p>Prompt Gateway is a workplace/productivity tool and is not directed to children under 13.</p>
-
-  <h2>Changes to this policy</h2>
-  <p>If this policy changes materially, we will update the effective date above and the hosted page.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy: <a href="mailto:reddyaravindt@gmail.com">reddyaravindt@gmail.com</a>.</p>
+  <script>location.replace("https://promptgatewaysadmin.github.io/prompt-gateway-privacy/");</script>
 </body>
 </html>
